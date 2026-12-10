@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yash &amp; Partner — Wedding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="nav">
+    <a href="#home" class="brand">Y &amp; P</a>
+    <ul>
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#venue">Venue</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#rsvp" class="btn-small">RSVP</a></li>
+    </ul>
+  </nav>
+
+  <header id="home" class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">We're getting married</p>
+      <h1>Yash <span>&amp;</span> Partner</h1>
+      <p class="date">Saturday, 20 February 2027 · Jaipur, India</p>
+      <div id="countdown" class="countdown" aria-live="polite">
+        <div><strong id="cd-days">0</strong><span>Days</span></div>
+        <div><strong id="cd-hours">0</strong><span>Hours</span></div>
+        <div><strong id="cd-mins">0</strong><span>Minutes</span></div>
+        <div><strong id="cd-secs">0</strong><span>Seconds</span></div>
+      </div>
+      <a href="#rsvp" class="btn">RSVP now</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="story" class="section">
+      <h2>Our Story</h2>
+      <p class="lead">
+        We met over a shared love of chai and bad puns. Years of adventures later,
+        we're ready for the biggest one yet — and we'd love you there to celebrate with us.
+      </p>
+      <div class="timeline">
+        <div class="moment"><span>2019</span><p>First met</p></div>
+        <div class="moment"><span>2022</span><p>First trip together</p></div>
+        <div class="moment"><span>2026</span><p>The proposal</p></div>
+        <div class="moment"><span>2027</span><p>Forever begins</p></div>
+      </div>
+    </section>
+
+    <section id="events" class="section alt">
+      <h2>Wedding Events</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Mehendi</h3>
+          <p class="when">Thu, 18 Feb · 4:00 PM</p>
+          <p>Henna, music and colour by the poolside.</p>
+        </article>
+        <article class="card">
+          <h3>Sangeet</h3>
+          <p class="when">Fri, 19 Feb · 7:00 PM</p>
+          <p>An evening of dance performances and dinner.</p>
+        </article>
+        <article class="card">
+          <h3>Wedding</h3>
+          <p class="when">Sat, 20 Feb · 6:00 PM</p>
+          <p>The pheras, followed by the reception.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="venue" class="section">
+      <h2>Venue</h2>
+      <p class="lead">The Palace Gardens, Jaipur, Rajasthan</p>
+      <div class="map">
+        <iframe
+          title="Venue map"
+          src="https://www.google.com/maps?q=Jaipur,India&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+
+    <section id="gallery" class="section alt">
+      <h2>Gallery</h2>
+      <div class="gallery">
+        <div class="photo" style="--h: 340"></div>
+        <div class="photo" style="--h: 20"></div>
+        <div class="photo" style="--h: 200"></div>
+        <div class="photo" style="--h: 280"></div>
+        <div class="photo" style="--h: 40"></div>
+        <div class="photo" style="--h: 160"></div>
+      </div>
+      <p class="hint">Drop your photos into <code>images/</code> and swap these placeholders.</p>
+    </section>
+
+    <section id="rsvp" class="section">
+      <h2>RSVP</h2>
+      <p class="lead">Kindly respond by 15 January 2027.</p>
+      <form id="rsvp-form" class="form">
+        <label>Full name
+          <input type="text" name="name" required />
+        </label>
+        <label>Email
+          <input type="email" name="email" required />
+        </label>
+        <label>Will you attend?
+          <select name="attending" required>
+            <option value="">Choose one</option>
+            <option value="yes">Joyfully accept</option>
+            <option value="no">Regretfully decline</option>
+          </select>
+        </label>
+        <label>Number of guests
+          <input type="number" name="guests" min="1" max="10" value="1" />
+        </label>
+        <label class="full">Message for the couple
+          <textarea name="message" rows="3"></textarea>
+        </label>
+        <button type="submit" class="btn full">Send RSVP</button>
+        <p id="rsvp-status" class="status full" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Made with love · #YashWedding</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
