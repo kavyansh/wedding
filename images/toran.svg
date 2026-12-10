@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="108" viewBox="0 0 160 108">
+<defs>
+<filter id="ds" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#000" flood-opacity=".35"/></filter>
+<radialGradient id="o" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#ffc24a"/><stop offset=".6" stop-color="#f29f1c"/><stop offset="1" stop-color="#c8620c"/></radialGradient>
+<radialGradient id="y" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#fff0a0"/><stop offset=".6" stop-color="#f7c62f"/><stop offset="1" stop-color="#d49a12"/></radialGradient>
+<radialGradient id="w" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eadfc6"/></radialGradient>
+<linearGradient id="b" x1="0" x2="1"><stop offset="0" stop-color="#8a6420"/><stop offset=".45" stop-color="#f0d488"/><stop offset="1" stop-color="#a87b2a"/></linearGradient>
+<g id="m"><circle r="7.2" fill="url(#o)"/><circle r="4.2" fill="none" stroke="#d9700f" stroke-width="1" stroke-dasharray="1.6 1.4" opacity=".7"/><circle r="1.6" fill="#b4520a"/></g>
+<g id="n"><circle r="7.2" fill="url(#y)"/><circle r="4.2" fill="none" stroke="#c98b10" stroke-width="1" stroke-dasharray="1.6 1.4" opacity=".7"/><circle r="1.6" fill="#a8700a"/></g>
+<g id="j"><circle r="3.6" fill="url(#w)"/></g>
+<g id="s"><circle r="4.6" fill="url(#o)"/><circle r="1.2" fill="#b4520a"/></g>
+<path id="leaf" d="M0 0 C 5 6, 5 16, 0 24 C -5 16, -5 6, 0 0 Z"/>
+</defs>
+<!-- content kept 3px clear of the top and ~6px clear of the bottom so edge pixels never bleed when the tile repeats -->
+<g transform="translate(0 3)">
+<g filter="url(#ds)">
+<!-- swag string -->
+<path d="M0 12 Q 80 84 160 12" fill="none" stroke="#7a5a1a" stroke-width="1.2" opacity=".6"/>
+
+<use href="#m" x="9.6" y="20.1"/>
+<use href="#j" x="16.6" y="28.4"/>
+<use href="#n" x="23.7" y="30.2"/>
+<use href="#j" x="30.7" y="37.3"/>
+<use href="#m" x="37.8" y="38.0"/>
+<use href="#j" x="44.8" y="44.0"/>
+<use href="#n" x="51.8" y="43.5"/>
+<use href="#j" x="58.9" y="48.5"/>
+<use href="#m" x="65.9" y="46.9"/>
+<use href="#j" x="73.0" y="50.7"/>
+<use href="#n" x="80.0" y="48.0"/>
+<use href="#j" x="87.0" y="50.7"/>
+<use href="#m" x="94.1" y="46.9"/>
+<use href="#j" x="101.1" y="48.5"/>
+<use href="#n" x="108.2" y="43.5"/>
+<use href="#j" x="115.2" y="44.0"/>
+<use href="#m" x="122.2" y="38.0"/>
+<use href="#j" x="129.3" y="37.3"/>
+<use href="#n" x="136.3" y="30.2"/>
+<use href="#j" x="143.4" y="28.4"/>
+<use href="#m" x="150.4" y="20.1"/>
+<use href="#leaf" transform="translate(10 3) rotate(8)" fill="#3f8a32"/>
+<path d="M10 4 l0 18" stroke="#9cc46a" stroke-width=".6" opacity=".6" transform="rotate(8 10 3)"/>
+<use href="#leaf" transform="translate(30 3) rotate(-8)" fill="#2f6b2a"/>
+<path d="M30 4 l0 18" stroke="#9cc46a" stroke-width=".6" opacity=".6" transform="rotate(-8 30 3)"/>
+<use href="#leaf" transform="translate(50 3) rotate(8)" fill="#3f8a32"/>
+<path d="M50 4 l0 18" stroke="#9cc46a" stroke-width=".6" opacity=".6" transform="rotate(8 50 3)"/>
+<use href="#leaf" transform="translate(70 3) rotate(-8)" fill="#2f6b2a"/>
+<path d="M70 4 l0 18" stroke="#9cc46a" stroke-width=".6" opacity=".6" transform="rotate(-8 70 3)"/>
+<use href="#leaf" transform="translate(90 3) rotate(8)" fill="#3f8a32"/>
+<path d="M90 4 l0 18" stroke="#9cc46a" stroke-width=".6" opacity=".6" transform="rotate(8 90 3)"/>
+<use href="#leaf" transform="translate(110 3) rotate(-8)" fill="#2f6b2a"/>
+<path d="M110 4 l0 18" stroke="#9cc46a" stroke-width=".6" opacity=".6" transform="rotate(-8 110 3)"/>
+<use href="#leaf" transform="translate(130 3) rotate(8)" fill="#3f8a32"/>
+<path d="M130 4 l0 18" stroke="#9cc46a" stroke-width=".6" opacity=".6" transform="rotate(8 130 3)"/>
+<use href="#leaf" transform="translate(150 3) rotate(-8)" fill="#2f6b2a"/>
+<path d="M150 4 l0 18" stroke="#9cc46a" stroke-width=".6" opacity=".6" transform="rotate(-8 150 3)"/>
+<path d="M0 10 V 72" stroke="#7a5a1a" stroke-width="1"/>
+<use href="#s" x="0" y="24"/>
+<use href="#j" x="0" y="36"/>
+<use href="#s" x="0" y="48"/>
+<use href="#j" x="0" y="60"/>
+<path d="M-7 86 Q -7 72 0 72 Q 7 72 7 86 Z" fill="url(#b)"/>
+<rect x="-8" y="85" width="16" height="2.2" rx="1" fill="#8a6420"/>
+<circle cx="0" cy="89.5" r="2" fill="#8a6420"/>
+<path d="M160 10 V 72" stroke="#7a5a1a" stroke-width="1"/>
+<use href="#s" x="160" y="24"/>
+<use href="#j" x="160" y="36"/>
+<use href="#s" x="160" y="48"/>
+<use href="#j" x="160" y="60"/>
+<path d="M153 86 Q 153 72 160 72 Q 167 72 167 86 Z" fill="url(#b)"/>
+<rect x="152" y="85" width="16" height="2.2" rx="1" fill="#8a6420"/>
+<circle cx="160" cy="89.5" r="2" fill="#8a6420"/>
+
+</g>
+</g>
+</svg>

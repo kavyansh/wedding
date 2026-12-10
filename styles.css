@@ -134,31 +134,14 @@ img { max-width: 100%; height: auto; display: block; }
     radial-gradient(circle at 50% 100%, var(--gold) 0 12px, transparent 13px) center bottom / 26px 26px no-repeat;
 }
 
-/* Marigold toran garland */
-.toran { position: absolute; inset: 0 0 auto 0; height: 0; z-index: 3; pointer-events: none; }
-.garland {
-  height: 30px;
+/* Marigold toran: swags of marigold and jasmine under mango leaves, with bells (images/toran.svg) */
+.toran {
+  position: absolute; inset: 0 0 auto 0; z-index: 3; pointer-events: none;
+  height: 108px;
   background:
-    radial-gradient(circle at 15px 15px, var(--marigold) 0 11px, transparent 12px) 0 0 / 30px 30px repeat-x,
-    radial-gradient(circle at 15px 15px, var(--yellow) 0 11px, transparent 12px) 15px 0 / 30px 30px repeat-x;
-  filter: drop-shadow(0 3px 4px rgba(0,0,0,.35));
+    linear-gradient(90deg, #8a6420, #f0d488 45%, #a87b2a) 0 0 / 100% 7px no-repeat, /* gold rope */
+    url("images/toran.svg") 0 0 / 160px 108px repeat-x;
 }
-.garland::before { /* leaf band */
-  content: ""; position: absolute; left: 0; right: 0; top: 26px; height: 10px;
-  background: radial-gradient(ellipse 8px 4px at 50% 50%, #3f7a2a 0 90%, transparent 100%) 0 0 / 20px 10px repeat-x;
-}
-.strand {
-  position: absolute; top: 24px; left: var(--x);
-  width: 20px; height: calc(var(--len) * 20px);
-  background:
-    radial-gradient(circle at 10px 10px, var(--marigold) 0 8px, transparent 9px) 0 0 / 20px 40px repeat-y,
-    radial-gradient(circle at 10px 10px, #fff3d6 0 6px, transparent 7px) 0 20px / 20px 40px repeat-y;
-  filter: drop-shadow(0 3px 3px rgba(0,0,0,.3));
-  transform-origin: top center;
-  animation: sway 5s ease-in-out infinite alternate;
-  animation-delay: calc(var(--len) * -0.7s);
-}
-@keyframes sway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
 
 /* ================= SECTIONS ================= */
 .section { padding: 6rem 1.5rem; text-align: center; }
@@ -327,13 +310,11 @@ img { max-width: 100%; height: auto; display: block; }
   .countdown div { min-width: 0; flex: 1 1 0; max-width: 84px; padding: .9rem .3rem; }
   .countdown strong { font-size: 1.8rem; }
   .countdown span { font-size: .6rem; letter-spacing: .1em; }
-  .strand { --len: 3 !important; }
-  .strand:nth-of-type(even) { display: none; }
+  .toran { height: 81px; background-size: 100% 5px, 120px 81px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .strand { animation: none; }
   .petals { display: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
