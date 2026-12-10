@@ -3,130 +3,168 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yash &amp; Partner — Wedding</title>
+  <title>Avantika &amp; Yash — Shubh Vivah · 10 February 2027</title>
+  <meta name="description" content="You are warmly invited to the wedding of Avantika Srivastava and Yash Srivastava — Haldi and Mehndi on 9 February, Vivah on 10 February 2027." />
+  <meta property="og:title" content="Avantika &amp; Yash — Shubh Vivah" />
+  <meta property="og:description" content="Haldi &amp; Mehndi · 9 Feb 2027 — Vivah · 10 Feb 2027 · Hotel The Leaf, Lucknow" />
+  <meta property="og:image" content="images/couple.jpg" />
+  <meta name="theme-color" content="#5c0f22" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Marcellus&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <nav class="nav">
-    <a href="#home" class="brand">Y &amp; P</a>
-    <ul>
-      <li><a href="#story">Our Story</a></li>
-      <li><a href="#events">Events</a></li>
-      <li><a href="#venue">Venue</a></li>
-      <li><a href="#gallery">Gallery</a></li>
-      <li><a href="#rsvp" class="btn-small">RSVP</a></li>
-    </ul>
-  </nav>
+  <div class="petals" aria-hidden="true"></div>
 
-  <header id="home" class="hero">
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+
+    <div class="toran" aria-hidden="true">
+      <div class="garland"></div>
+      <span class="strand" style="--x: 6%;  --len: 7"></span>
+      <span class="strand" style="--x: 18%; --len: 4"></span>
+      <span class="strand" style="--x: 32%; --len: 6"></span>
+      <span class="strand" style="--x: 50%; --len: 8"></span>
+      <span class="strand" style="--x: 68%; --len: 6"></span>
+      <span class="strand" style="--x: 82%; --len: 4"></span>
+      <span class="strand" style="--x: 94%; --len: 7"></span>
+    </div>
+
     <div class="hero-inner">
-      <p class="eyebrow">We're getting married</p>
-      <h1>Yash <span>&amp;</span> Partner</h1>
-      <p class="date">Saturday, 20 February 2027 · Jaipur, India</p>
-      <div id="countdown" class="countdown" aria-live="polite">
+      <div class="hero-text">
+        <p class="invocation" lang="hi">॥ श्री गणेशाय नमः ॥</p>
+        <p class="eyebrow">Shubh Vivah</p>
+        <h1>
+          <span class="name">Avantika</span>
+          <span class="amp">&amp;</span>
+          <span class="name">Yash</span>
+        </h1>
+        <p class="hindi-names" lang="hi">अवन्तिका <span>❀</span> यश</p>
+        <div class="divider" aria-hidden="true"><span></span><i></i><span></span></div>
+        <p class="hero-date">Wednesday · 10 February 2027</p>
+        <p class="hero-sub">Haldi &amp; Mehndi on the eve, 9 February</p>
+        <p class="hero-venue">Hotel The Leaf · Lucknow</p>
+        <a href="#invite" class="btn">Open the invitation</a>
+      </div>
+
+      <figure class="arch">
+        <img src="images/couple.jpg" alt="Illustration of Avantika and Yash seated on a rug in a temple courtyard, surrounded by marigold garlands, diyas and gifts" width="1050" height="1400" />
+      </figure>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ INVITATION ============ -->
+    <section id="invite" class="section invite">
+      <div class="frame">
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
+
+        <svg class="kalash" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 6c-3 4-9 6-9 12 0 4 4 6 9 6s9-2 9-6c0-6-6-8-9-12z" fill="#e8731a"/>
+          <path d="M18 26h28l-3 4H21z" fill="#c79a3b"/>
+          <path d="M21 30h22c4 4 6 9 6 14 0 9-8 14-17 14S15 53 15 44c0-5 2-10 6-14z" fill="#c79a3b"/>
+          <path d="M20 40h24" stroke="#8c1c2e" stroke-width="2.5"/>
+          <circle cx="32" cy="47" r="3" fill="#8c1c2e"/>
+        </svg>
+
+        <p class="blessing">With the blessings of Lord Ganesha<br />and the love of our families</p>
+        <p class="request">we joyfully request the pleasure of your company<br />at the wedding celebrations of</p>
+
+        <p class="full-name">Avantika Srivastava</p>
+        <p class="with">with</p>
+        <p class="full-name">Yash Srivastava</p>
+
+        <p class="request">at <strong>Hotel The Leaf</strong>, Gomti Nagar, Lucknow</p>
+        <p class="request">Your presence and blessings will make our celebration complete.</p>
+      </div>
+    </section>
+
+    <!-- ============ EVENTS ============ -->
+    <section id="events" class="section events">
+      <p class="eyebrow dark">The Celebrations</p>
+      <h2>Wedding Festivities</h2>
+      <p class="events-venue">All ceremonies at <a href="#venue">Hotel The Leaf, Lucknow</a></p>
+
+      <div class="day">
+        <h3 class="day-title"><span>Tuesday</span>9 February 2027</h3>
+        <div class="cards">
+          <article class="card haldi">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><ellipse cx="32" cy="40" rx="22" ry="10" fill="#c79a3b"/><ellipse cx="32" cy="36" rx="22" ry="8" fill="#f5c518"/><circle cx="24" cy="34" r="3" fill="#f29f1c"/><circle cx="36" cy="33" r="2.5" fill="#f29f1c"/><path d="M42 30l10-16" stroke="#8b5a2b" stroke-width="3" stroke-linecap="round"/></svg>
+            </div>
+            <h4>Haldi</h4>
+            <p class="when">11:00 AM</p>
+            <p>A sunny morning of turmeric, laughter and blessings from loved ones.</p>
+          </article>
+
+          <article class="card mehndi">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><g fill="none" stroke="#4f7a28" stroke-width="2.5" stroke-linecap="round"><circle cx="32" cy="32" r="8"/><circle cx="32" cy="32" r="3" fill="#4f7a28"/><path d="M32 8c5 6 5 10 0 16-5-6-5-10 0-16zM32 40c5 6 5 10 0 16-5-6-5-10 0-16zM8 32c6-5 10-5 16 0-6 5-10 5-16 0zM40 32c6-5 10-5 16 0-6 5-10 5-16 0z"/></g></svg>
+            </div>
+            <h4>Mehndi</h4>
+            <p class="when">5:00 PM</p>
+            <p>An evening of henna, music, dance and colour.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="day">
+        <h3 class="day-title"><span>Wednesday</span>10 February 2027</h3>
+        <div class="cards single">
+          <article class="card vivah">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><path d="M32 10c-5 7-7 12-7 16a7 7 0 0 0 14 0c0-4-2-9-7-16z" fill="#f29f1c"/><path d="M32 18c-2 4-3 6-3 8a3 3 0 0 0 6 0c0-2-1-4-3-8z" fill="#fde68a"/><path d="M10 38h44c-2 10-10 16-22 16S12 48 10 38z" fill="#8c1c2e"/><path d="M8 38h48" stroke="#c79a3b" stroke-width="3" stroke-linecap="round"/></svg>
+            </div>
+            <h4>Shubh Vivah</h4>
+            <p class="when">The Wedding</p>
+            <p>The sacred pheras around the holy fire, as two families become one.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VENUE ============ -->
+    <section id="venue" class="section venue">
+      <p class="eyebrow dark">Where</p>
+      <h2>The Venue</h2>
+      <div class="venue-wrap">
+        <div class="venue-info">
+          <h3>Hotel The Leaf</h3>
+          <p>Vardan Khand, Gomti Nagar<br />Lucknow, Uttar Pradesh</p>
+          <p class="venue-note">Haldi, Mehndi and the Vivah will all be held here.</p>
+          <a class="btn" href="https://share.google/VsFotfuYZLG3mXzIT" target="_blank" rel="noopener">Get directions</a>
+        </div>
+        <div class="map">
+          <iframe
+            title="Map showing Hotel The Leaf, Gomti Nagar, Lucknow"
+            src="https://www.google.com/maps?q=Hotel+The+Leaf,+Vardan+Khand,+Gomti+Nagar,+Lucknow&amp;output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COUNTDOWN ============ -->
+    <section class="section countdown-section">
+      <p class="eyebrow">Every journey led us here</p>
+      <h2 class="light">Counting down to the celebrations</h2>
+      <div class="countdown" aria-live="polite">
         <div><strong id="cd-days">0</strong><span>Days</span></div>
         <div><strong id="cd-hours">0</strong><span>Hours</span></div>
         <div><strong id="cd-mins">0</strong><span>Minutes</span></div>
         <div><strong id="cd-secs">0</strong><span>Seconds</span></div>
       </div>
-      <a href="#rsvp" class="btn">RSVP now</a>
-    </div>
-  </header>
-
-  <main>
-    <section id="story" class="section">
-      <h2>Our Story</h2>
-      <p class="lead">
-        We met over a shared love of chai and bad puns. Years of adventures later,
-        we're ready for the biggest one yet — and we'd love you there to celebrate with us.
-      </p>
-      <div class="timeline">
-        <div class="moment"><span>2019</span><p>First met</p></div>
-        <div class="moment"><span>2022</span><p>First trip together</p></div>
-        <div class="moment"><span>2026</span><p>The proposal</p></div>
-        <div class="moment"><span>2027</span><p>Forever begins</p></div>
-      </div>
-    </section>
-
-    <section id="events" class="section alt">
-      <h2>Wedding Events</h2>
-      <div class="cards">
-        <article class="card">
-          <h3>Mehendi</h3>
-          <p class="when">Thu, 18 Feb · 4:00 PM</p>
-          <p>Henna, music and colour by the poolside.</p>
-        </article>
-        <article class="card">
-          <h3>Sangeet</h3>
-          <p class="when">Fri, 19 Feb · 7:00 PM</p>
-          <p>An evening of dance performances and dinner.</p>
-        </article>
-        <article class="card">
-          <h3>Wedding</h3>
-          <p class="when">Sat, 20 Feb · 6:00 PM</p>
-          <p>The pheras, followed by the reception.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="venue" class="section">
-      <h2>Venue</h2>
-      <p class="lead">The Palace Gardens, Jaipur, Rajasthan</p>
-      <div class="map">
-        <iframe
-          title="Venue map"
-          src="https://www.google.com/maps?q=Jaipur,India&output=embed"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
-    </section>
-
-    <section id="gallery" class="section alt">
-      <h2>Gallery</h2>
-      <div class="gallery">
-        <div class="photo" style="--h: 340"></div>
-        <div class="photo" style="--h: 20"></div>
-        <div class="photo" style="--h: 200"></div>
-        <div class="photo" style="--h: 280"></div>
-        <div class="photo" style="--h: 40"></div>
-        <div class="photo" style="--h: 160"></div>
-      </div>
-      <p class="hint">Drop your photos into <code>images/</code> and swap these placeholders.</p>
-    </section>
-
-    <section id="rsvp" class="section">
-      <h2>RSVP</h2>
-      <p class="lead">Kindly respond by 15 January 2027.</p>
-      <form id="rsvp-form" class="form">
-        <label>Full name
-          <input type="text" name="name" required />
-        </label>
-        <label>Email
-          <input type="email" name="email" required />
-        </label>
-        <label>Will you attend?
-          <select name="attending" required>
-            <option value="">Choose one</option>
-            <option value="yes">Joyfully accept</option>
-            <option value="no">Regretfully decline</option>
-          </select>
-        </label>
-        <label>Number of guests
-          <input type="number" name="guests" min="1" max="10" value="1" />
-        </label>
-        <label class="full">Message for the couple
-          <textarea name="message" rows="3"></textarea>
-        </label>
-        <button type="submit" class="btn full">Send RSVP</button>
-        <p id="rsvp-status" class="status full" role="status"></p>
-      </form>
+      <p id="cd-done" class="cd-done" hidden>The celebrations have begun!</p>
     </section>
   </main>
 
   <footer class="footer">
-    <p>Made with love · #YashWedding</p>
+    <p class="footer-script">With love,</p>
+    <p class="footer-names">Avantika &amp; Yash</p>
+    <p class="footer-hindi" lang="hi">॥ शुभ विवाह ॥</p>
   </footer>
 
   <script src="script.js"></script>

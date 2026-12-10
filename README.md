@@ -1,6 +1,6 @@
 # YashWedding
 
-A simple static wedding website. No build step: just HTML, CSS and JS.
+Wedding invitation website for Avantika & Yash (Haldi & Mehndi 9 Feb 2027, Vivah 10 Feb 2027). No build step: just HTML, CSS and JS.
 
 ## Run locally
 
@@ -14,10 +14,9 @@ python3 -m http.server 8000
 ## Customize
 
 - **Names, dates, events, venue:** `index.html`
-- **Countdown target:** `WEDDING_DATE` in `script.js`
+- **Countdown target:** `CELEBRATIONS_START` in `script.js` (currently Haldi, 9 Feb 2027, 11:00 AM IST)
 - **Colours and fonts:** CSS variables at the top of `styles.css`
-- **Photos:** add images to `images/` and set them as `background-image` on the `.photo` tiles
-- **RSVP:** currently saved only to the visitor's browser (localStorage). Point the form at a service such as Formspree or Google Forms to collect responses.
+- **Photos:** `images/couple.jpg` is framed in the hero arch; `images/car.jpg` is the blurred backdrop of the hero and events sections
 
 ## Deploy
 
