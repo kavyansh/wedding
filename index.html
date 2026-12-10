@@ -16,8 +16,29 @@
   <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&display=swap&text=%E0%A4%83%E0%A4%85%E0%A4%95%E0%A4%97%E0%A4%A3%E0%A4%A4%E0%A4%A8%E0%A4%AD%E0%A4%AE%E0%A4%AF%E0%A4%B0%E0%A4%B5%E0%A4%B6%E0%A4%B9%E0%A4%BE%E0%A4%BF%E0%A5%80%E0%A5%81%E0%A5%87%E0%A5%8D%E0%A5%A5" rel="stylesheet" />
   <link rel="preload" as="image" type="image/webp" imagesrcset="images/couple-600.webp 600w, images/couple-1000.webp 1000w" imagesizes="(max-width: 860px) 300px, 400px" fetchpriority="high" />
   <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add("js", "envelope-closed");</script>
 </head>
 <body>
+  <!-- Opening envelope: the tap that opens it also starts the music (browsers need a tap before playing sound) -->
+  <div id="envelope-cover" class="envelope-cover" role="dialog" aria-modal="true" aria-labelledby="env-title">
+    <div class="toran" aria-hidden="true"></div>
+    <p class="eyebrow env-eyebrow">You are cordially invited</p>
+    <button id="envelope-open" class="envelope" type="button" aria-describedby="env-hint">
+      <span class="env-back" aria-hidden="true"></span>
+      <span class="env-letter" aria-hidden="true">
+        <span class="env-letter-om" lang="hi">॥ शुभ विवाह ॥</span>
+        <span class="env-letter-names">Avantika &amp; Yash</span>
+      </span>
+      <span class="env-front" aria-hidden="true"></span>
+      <span class="env-flap" aria-hidden="true"></span>
+      <span class="env-seal" aria-hidden="true">A<em>&amp;</em>Y</span>
+      <span class="visually-hidden">Open the invitation</span>
+    </button>
+    <h2 id="env-title" class="env-names">Avantika <span>&amp;</span> Yash</h2>
+    <p class="env-date">10 · 02 · 2027</p>
+    <p id="env-hint" class="env-hint">Tap to open <span aria-hidden="true">♪</span></p>
+  </div>
+
   <div class="petals" aria-hidden="true"></div>
 
   <!-- Background music: plays only after a tap (browsers block autoplay with sound) -->

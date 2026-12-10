@@ -112,3 +112,27 @@ if (mapFrame) {
     mapObserver.observe(mapFrame);
   } else loadMap();
 }
+
+// Opening envelope. The tap that opens it counts as a user gesture, so the music can start right away.
+const cover = document.getElementById("envelope-cover");
+const envelopeBtn = document.getElementById("envelope-open");
+if (cover && envelopeBtn) {
+  const noMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Enter or Space anywhere opens it, without forcing a focus ring onto the envelope.
+  const onKey = (e) => {
+    if (!document.getElementById("envelope-cover")) return document.removeEventListener("keydown", onKey);
+    if ((e.key === "Enter" || e.key === " ") && document.activeElement !== envelopeBtn) { e.preventDefault(); envelopeBtn.click(); }
+  };
+  document.addEventListener("keydown", onKey);
+  envelopeBtn.addEventListener("click", () => {
+    if (cover.classList.contains("opening")) return;
+    if (!sessionStorage.getItem("musicOff")) playMusic();
+    cover.classList.add("opening");
+    setTimeout(() => {
+      cover.classList.add("gone");
+      document.documentElement.classList.remove("envelope-closed");
+      musicBtn.focus({ preventScroll: true });
+      setTimeout(() => cover.remove(), 900);
+    }, noMotion ? 50 : 1500);
+  }, { once: false });
+}
