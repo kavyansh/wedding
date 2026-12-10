@@ -11,11 +11,21 @@
   <meta name="theme-color" content="#5c0f22" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Marcellus&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Marcellus&display=swap" rel="stylesheet" />
+  <!-- Hindi font: only the letters used on the page (update the list if you add Hindi text) -->
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&display=swap&text=%E0%A4%83%E0%A4%85%E0%A4%95%E0%A4%97%E0%A4%A3%E0%A4%A4%E0%A4%A8%E0%A4%AD%E0%A4%AE%E0%A4%AF%E0%A4%B0%E0%A4%B5%E0%A4%B6%E0%A4%B9%E0%A4%BE%E0%A4%BF%E0%A5%80%E0%A5%81%E0%A5%87%E0%A5%8D%E0%A5%A5" rel="stylesheet" />
+  <link rel="preload" as="image" type="image/webp" imagesrcset="images/couple-600.webp 600w, images/couple-1000.webp 1000w" imagesizes="(max-width: 860px) 300px, 400px" fetchpriority="high" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="petals" aria-hidden="true"></div>
+
+  <!-- Background music: plays only after a tap (browsers block autoplay with sound) -->
+  <audio id="bg-music" src="audio/wedding-music.mp3" loop preload="none"></audio>
+  <button id="music-toggle" class="music-toggle" type="button" aria-label="Play music" aria-pressed="false">
+    <svg class="icon-note" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg>
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
 
   <!-- ============ HERO ============ -->
   <header class="hero">
@@ -41,7 +51,11 @@
       </div>
 
       <figure class="arch">
-        <img src="images/couple.jpg" alt="Illustration of Avantika and Yash seated on a rug in a temple courtyard, surrounded by marigold garlands, diyas and gifts" width="1050" height="1400" />
+        <picture>
+          <source type="image/webp" srcset="images/couple-600.webp 600w, images/couple-1000.webp 1000w" sizes="(max-width: 860px) 300px, 400px" />
+          <img src="images/couple.jpg" alt="Illustration of Avantika and Yash seated on a rug in a temple courtyard, surrounded by marigold garlands, diyas and gifts" width="1000" height="1333" fetchpriority="high" decoding="async"
+               style="background: url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCARXhpZgAATU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAABIAAAAAQAAAEgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAABKgAwAEAAAAAQAAABgAAAAA/+0AOFBob3Rvc2hvcCAzLjAAOEJJTQQEAAAAAAAAOEJJTQQlAAAAAAAQ1B2M2Y8AsgTpgAmY7PhCfv/AABEIABgAEgMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgv/xAC1EAACAQMDAgQDBQUEBAAAAX0BAgMABBEFEiExQQYTUWEHInEUMoGRoQgjQrHBFVLR8CQzYnKCCQoWFxgZGiUmJygpKjQ1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4eLj5OXm5+jp6vHy8/T19vf4+fr/xAAfAQADAQEBAQEBAQEBAAAAAAAAAQIDBAUGBwgJCgv/xAC1EQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2wBDAAYGBgYGBgoGBgoOCgoKDhIODg4OEhcSEhISEhccFxcXFxcXHBwcHBwcHBwiIiIiIiInJycnJywsLCwsLCwsLCz/2wBDAQcHBwsKCxMKChMuHxofLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi7/3QAEAAL/2gAMAwEAAhEDEQA/AOdg0qFI4pLz5d8eVcEAAbSc5P0PFdno3h7w/GjWuqWzqy7cuWBD7upTByNo5wR3Fefa0+pMtotvA8sMcIVHjGQ+eG/w6VnrdzQFLp5miVm8xvNBEmVxkBCfmLLjBHuDjFeck2ro9arS9nFNvc7CawghmeKOLcqMVU7jyAcA9aj+yR/88P8Ax4/401bmxnUT4ux5g3YW24GeePn6U7zLD/p9/wDAb/7OsvZTD2ke5//QpvJK9vHBfXyTCDOzcvzDOPTPpVaO+ijmB8ssncnHP0zk8/Ssyf8A1jfWndh/ntXmwbs/M9eo3ou2x2a+LY1UKtjHgDApf+EvT/nyj/z+FcWOlLU+xiTzs//Z) center / cover" />
+        </picture>
       </figure>
     </div>
   </header>
@@ -131,7 +145,7 @@
         <div class="map">
           <iframe
             title="Map showing Hotel The Leaf, Gomti Nagar, Lucknow"
-            src="https://www.google.com/maps?q=Hotel+The+Leaf,+Vardan+Khand,+Gomti+Nagar,+Lucknow&amp;output=embed"
+            data-src="https://www.google.com/maps?q=Hotel+The+Leaf,+Vardan+Khand,+Gomti+Nagar,+Lucknow&amp;output=embed"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>

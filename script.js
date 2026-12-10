@@ -54,3 +54,61 @@ if (!reduceMotion) {
   for (let i = 0; i < 6; i++) setTimeout(dropPetal, i * 400);
   setInterval(dropPetal, 1400);
 }
+
+// Background music. Starts only from a tap (the music button or "Open the invitation"),
+// fades in gently, and remembers if the guest turned it off.
+const music = document.getElementById("bg-music");
+const musicBtn = document.getElementById("music-toggle");
+const MUSIC_VOLUME = 0.6;
+let fadeTimer;
+
+function fadeTo(target, done) {
+  clearInterval(fadeTimer);
+  fadeTimer = setInterval(() => {
+    const step = target > music.volume ? 0.05 : -0.08;
+    const next = music.volume + step;
+    if ((step > 0 && next >= target) || (step < 0 && next <= target)) {
+      music.volume = target; clearInterval(fadeTimer); done && done();
+    } else music.volume = next;
+  }, 60);
+}
+function setPlaying(on) {
+  musicBtn.classList.toggle("playing", on);
+  musicBtn.setAttribute("aria-pressed", String(on));
+  musicBtn.setAttribute("aria-label", on ? "Pause music" : "Play music");
+}
+function playMusic() {
+  music.volume = 0;
+  music.play().then(() => { setPlaying(true); fadeTo(MUSIC_VOLUME); }).catch(() => setPlaying(false));
+}
+function pauseMusic() {
+  setPlaying(false);
+  fadeTo(0, () => music.pause());
+}
+musicBtn.addEventListener("click", () => {
+  if (music.paused || !musicBtn.classList.contains("playing")) {
+    sessionStorage.removeItem("musicOff"); playMusic();
+  } else {
+    sessionStorage.setItem("musicOff", "1"); pauseMusic();
+  }
+});
+document.querySelector(".hero .btn").addEventListener("click", () => {
+  if (music.paused && !sessionStorage.getItem("musicOff")) playMusic();
+});
+// Pause when the tab is hidden, resume when it comes back (if it was playing).
+document.addEventListener("visibilitychange", () => {
+  if (!musicBtn.classList.contains("playing")) return;
+  if (document.hidden) music.pause(); else music.play().catch(() => {});
+});
+
+// Load the Google Map only when the guest scrolls near it (it is ~400 KB, too heavy to fetch up front on slow networks).
+const mapFrame = document.querySelector(".map iframe[data-src]");
+if (mapFrame) {
+  const loadMap = () => { mapFrame.src = mapFrame.dataset.src; mapFrame.removeAttribute("data-src"); };
+  if ("IntersectionObserver" in window) {
+    const mapObserver = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { loadMap(); mapObserver.disconnect(); }
+    }, { rootMargin: "300px 0px" });
+    mapObserver.observe(mapFrame);
+  } else loadMap();
+}

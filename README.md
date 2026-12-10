@@ -15,8 +15,10 @@ python3 -m http.server 8000
 
 - **Names, dates, events, venue:** `index.html`
 - **Countdown target:** `CELEBRATIONS_START` in `script.js` (currently Haldi, 9 Feb 2027, 11:00 AM IST)
+- **Music:** `audio/wedding-music.mp3` loops in the background; it starts when a guest taps the ♪ button or "Open the invitation" (browsers block autoplay with sound)
 - **Colours and fonts:** CSS variables at the top of `styles.css`
-- **Photos:** `images/couple.jpg` is framed in the hero arch; `images/car.jpg` is the blurred backdrop of the hero and events sections
+- **Photos:** the hero arch uses `images/couple-600.webp` / `couple-1000.webp` (with `couple.jpg` as fallback and link-preview image); `images/car.jpg` (small, 640px) is the blurred backdrop of the hero and events sections. Keep images small: the site is tuned to load in under ~8s on slow 3G
+- **Hindi text:** the Devanagari font is loaded only for the letters on the page (`text=` in the font link in `index.html`); add any new Hindi letters there
 
 ## Deploy
 

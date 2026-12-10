@@ -122,6 +122,7 @@ img { max-width: 100%; height: auto; display: block; }
   border: 1px solid rgba(255, 240, 200, .7);
   border-radius: 210px 210px 10px 10px;
 }
+.arch picture { display: block; }
 .arch img {
   width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 35%;
   border-radius: 210px 210px 10px 10px;
@@ -262,6 +263,33 @@ img { max-width: 100%; height: auto; display: block; }
 .footer-names { font-family: var(--script); font-size: 3rem; color: var(--maroon); line-height: 1.3; }
 .footer-hindi { font-family: var(--hindi); color: var(--gold); margin-top: .6rem; }
 
+/* Music button */
+.music-toggle {
+  position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 60;
+  width: 54px; height: 54px; border-radius: 50%; border: 0; cursor: pointer;
+  display: grid; place-items: center;
+  color: var(--maroon);
+  background: linear-gradient(135deg, var(--gold-light), var(--marigold));
+  box-shadow: 0 6px 20px rgba(0,0,0,.3), 0 0 0 3px rgba(255,247,230,.6);
+  transition: transform .2s;
+}
+.music-toggle:hover { transform: scale(1.06); }
+.music-toggle:focus-visible { outline: 3px solid #fff7e6; outline-offset: 3px; }
+.music-toggle .icon-note { width: 24px; height: 24px; }
+.music-toggle .bars { display: none; gap: 3px; align-items: flex-end; height: 20px; }
+.music-toggle .bars i { width: 4px; height: 100%; background: currentColor; border-radius: 2px; animation: eq 1s ease-in-out infinite; }
+.music-toggle .bars i:nth-child(2) { animation-delay: -.3s; }
+.music-toggle .bars i:nth-child(3) { animation-delay: -.6s; }
+.music-toggle .bars i:nth-child(4) { animation-delay: -.15s; }
+.music-toggle.playing .icon-note { display: none; }
+.music-toggle.playing .bars { display: flex; }
+.music-toggle:not(.playing)::after { /* gentle pulse to invite a tap */
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(242,159,28,.6); animation: pulse 2.2s ease-out infinite;
+}
+@keyframes eq { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+@keyframes pulse { to { box-shadow: 0 0 0 16px rgba(242,159,28,0); } }
+
 /* Falling petals */
 .petals { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
 .petal {
@@ -316,5 +344,6 @@ img { max-width: 100%; height: auto; display: block; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .petals { display: none; }
+  .music-toggle .bars i, .music-toggle::after { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
